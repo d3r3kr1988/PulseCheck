@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Mobs to Level
+## Notes: Estimates monsters and time remaining until your next level. Party features in development.
+## Author: OpenAI
+## Version: 2.8.0
+## SavedVariables: MobsToLevelDB
+## SavedVariablesPerCharacter: MobsToLevelCharDB
+
+MobsToLevel.lua
