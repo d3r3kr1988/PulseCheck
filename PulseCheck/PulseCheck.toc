@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: Pulse Check
+## Notes: Estimates monsters and time remaining until your next level. Party features in development.
+## Author: OpenAI
+## Version: 2.9.0
+## OptionalDeps: MobsToLevel
+## SavedVariables: PulseCheckDB
+## SavedVariablesPerCharacter: PulseCheckCharDB
+
+PulseCheck.lua

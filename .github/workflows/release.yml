@@ -1,6 +1,7 @@
 # Publishes a downloadable zip whenever the version in the addon's .toc is new.
 # Older releases are left alone, so they stay available as fallbacks.
-# The repo and the addon's folder must have the same name.
+# The repo and the addon's main folder must have the same name. Any other folder with
+# a .toc file is part of the addon and goes in the same zip.
 name: Release
 
 on:
@@ -22,9 +23,10 @@ jobs:
         run: |
           version=$(sed -n 's/^## Version:[[:space:]]*//p' "$ADDON/$ADDON.toc" | tr -d '\r')
           test -n "$version"
+          folders=$(ls */*.toc | xargs -n1 dirname | sort -u)
           if gh release view "v$version" >/dev/null 2>&1; then
             git fetch --quiet --depth 1 origin "refs/tags/v$version:refs/tags/v$version"
-            if ! git diff --quiet "v$version" HEAD -- "$ADDON"; then
+            if ! git diff --quiet "v$version" HEAD -- $folders; then
               echo "::error::The addon changed but v$version is already released. Raise the version in $ADDON.toc."
               exit 1
             fi
@@ -37,6 +39,6 @@ jobs:
             echo "::error::CHANGELOG.md has no entry for $version. Add one under the heading: ## $version"
             exit 1
           fi
-          zip -r "$ADDON-$version.zip" "$ADDON"
+          zip -r "$ADDON-$version.zip" $folders
           gh release create "v$version" "$ADDON-$version.zip" \
             --target "$GITHUB_SHA" --title "$ADDON $version" --notes-file notes.md

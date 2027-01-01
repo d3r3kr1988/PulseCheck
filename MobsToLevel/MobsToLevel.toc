@@ -1,8 +1,8 @@
 ## Interface: 16001
-## Title: Mobs to Level
-## Notes: Estimates monsters and time remaining until your next level. Party features in development.
+## Title: Pulse Check (old Mobs to Level data)
+## Notes: Lets Pulse Check copy the settings and statistics saved by Mobs to Level. It does nothing else. Leave it on until every character has logged in once.
 ## Author: OpenAI
-## Version: 2.8.0
+## Version: 2.9.0
 ## SavedVariables: MobsToLevelDB
 ## SavedVariablesPerCharacter: MobsToLevelCharDB
 
